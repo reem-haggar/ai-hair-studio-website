@@ -1,0 +1,56 @@
+/* ==========================================================
+   3) COMPONENTS
+   ========================================================== */
+.eyebrow { font-weight: 800; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--aqua); margin-block-end: var(--s3); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  padding: 17px 32px; border: 2px solid transparent; border-radius: var(--r-pill);
+  background: var(--aqua); color: var(--ink) !important; font-weight: 800; font-size: 16px;
+  text-decoration: none; cursor: pointer; will-change: transform;
+  transition: box-shadow var(--fast), background var(--fast), border-color var(--fast);
+}
+.btn:hover { box-shadow: 0 0 0 8px rgba(20, 224, 200, 0.2), 0 20px 50px -10px rgba(20, 224, 200, 0.6); }
+
+.btn--ghost { background: none; border-color: var(--line); color: var(--white) !important; }
+.btn--ghost:hover { border-color: var(--aqua); box-shadow: none; }
+.btn--dark { background: var(--ink); color: var(--white) !important; }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+/* Language switcher */
+.lang { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: var(--r-pill); background: rgba(10, 13, 18, 0.6); backdrop-filter: blur(10px); }
+.lang button { border: 0; background: none; font-weight: 800; font-size: 12px; padding: 7px 11px; border-radius: var(--r-pill); cursor: pointer; transition: var(--fast); }
+.lang button[aria-pressed="true"] { background: var(--aqua); color: var(--ink); }
+
+/* Chips (service / time options) */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { padding: 13px 18px; border: 1px solid var(--line); border-radius: var(--r-sm); background: rgba(255, 255, 255, 0.04); cursor: pointer; font-weight: 800; font-size: 15px; transition: var(--fast); }
+.chip:hover { border-color: var(--aqua); }
+.chip[aria-pressed="true"] { background: var(--aqua); color: var(--ink); border-color: var(--aqua); }
+
+/* Form controls */
+label, .label { display: block; font-weight: 800; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-block-end: 10px; }
+input, textarea { width: 100%; padding: 15px 16px; border-radius: var(--r-sm); border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); color: var(--white); }
+input::placeholder, textarea::placeholder { color: rgba(255, 255, 255, 0.45); }
+input[type="date"] { color-scheme: dark; }
+
+/* Sample tag (يظهر فقط في وضع التطوير) */
+.sample { display: inline-block; margin-inline-start: 8px; padding: 2px 10px; border-radius: var(--r-pill); background: #ffd84d; color: #000; font: 800 11px var(--font-main); letter-spacing: 0.06em; text-transform: uppercase; vertical-align: middle; }
+
+/* Language suggestion bar */
+.suggest { position: fixed; inset-inline: 0; bottom: 0; z-index: 90; display: flex; gap: 12px; align-items: center; justify-content: center; padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px)); background: var(--ink-2); border-top: 1px solid var(--line); }
+.suggest button { border: 0; background: none; cursor: pointer; font-size: 22px; line-height: 1; padding: 4px 10px; }
+.suggest .btn { padding: 10px 20px; font-size: 14px; }
+
+/* Icons + social buttons */
+.ico { width: 22px; height: 22px; flex: none; fill: currentColor; }
+.socials { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-block-start: var(--s4); }
+.footer .socials { justify-content: flex-start; margin-block-start: 12px; }
+.socials a { display: grid; place-items: center; width: 52px; height: 52px; margin: 0; border-radius: 50%; border: 1px solid currentColor; opacity: 0.9; transition: transform var(--fast), background var(--fast), color var(--fast), border-color var(--fast); }
+.socials a:hover { transform: translateY(-4px); background: var(--aqua); color: var(--ink); border-color: var(--aqua); opacity: 1; }
+.contact .socials a:hover { background: var(--ink); color: var(--aqua); border-color: var(--ink); }
+.socials .ico { width: 24px; height: 24px; }
+
+/* أرقام التليفون تفضل LTR حتى في العربي */
+[data-phone-text] { direction: ltr; unicode-bidi: isolate; display: inline-block; }

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://reem-haggar.github.io/ai-hair-studio-website/sitemap.xml

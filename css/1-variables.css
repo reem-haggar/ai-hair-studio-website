@@ -1,0 +1,38 @@
+/* ==========================================================
+   1) DESIGN TOKENS: Red Sea Chrome
+   ========================================================== */
+:root {
+  /* Colors */
+  --ink: #0a0d12;
+  --ink-2: #121821;
+  --paper: #f2f6f7;
+  --white: #ffffff;
+  --aqua: #14e0c8;
+  --aqua-soft: #9dfff1;
+  --muted: #b7c4cc;
+  --muted-dark: #4b5963;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-dark: #dde6e8;
+  --danger: #ff8a8a;
+  --chrome: linear-gradient(100deg, #fff, #8e9aa6 45%, #fff 70%, #b9c3cc);
+
+  /* Fonts (Manrope: Latin + Cyrillic / Cairo: Arabic + Latin) */
+  --font-main: "Manrope", "Cairo", system-ui, sans-serif;
+  --font-ar: "Cairo", "Manrope", system-ui, sans-serif;
+
+  /* Spacing scale */
+  --s1: 8px;  --s2: 16px; --s3: 24px;
+  --s4: 40px; --s5: 64px; --s6: 112px;
+
+  /* Layout */
+  --container: 1200px;
+  --header-h: 76px;
+
+  /* Shape */
+  --r-sm: 14px; --r-md: 24px; --r-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fast: 0.25s;
+  --slow: 0.9s;
+}

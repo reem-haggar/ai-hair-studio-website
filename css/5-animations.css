@@ -1,0 +1,46 @@
+/* ==========================================================
+   5) ANIMATIONS
+   ========================================================== */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes slide { to { transform: translateX(-50%); } }
+@keyframes rise { to { transform: none; } }
+@keyframes fade { to { opacity: 1; } }
+@keyframes zoom { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: none; } }
+@keyframes up { to { transform: translateY(-100%); visibility: hidden; } }
+@keyframes stepin { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+
+/* Preloader */
+.preloader { position: fixed; inset: 0; z-index: 999; display: grid; place-items: center; background: var(--ink); pointer-events: none; animation: up 0.9s 1.4s cubic-bezier(0.7, 0, 0.2, 1) forwards; }
+.preloader img { width: 150px; animation: zoom 1.3s ease-out both; }
+
+/* Hero */
+.hero__blob { animation: spin 24s linear infinite; }
+.tagline b { transform: translateY(110%); animation: rise 1s var(--ease) forwards; }
+.tagline span:nth-child(1) b { animation-delay: 1.8s; }
+.tagline span:nth-child(2) b { animation-delay: 1.95s; }
+.tagline span:nth-child(3) b { animation-delay: 2.1s; }
+.hero__eyebrow, .hero__sub, .hero__actions { opacity: 0; animation: fade 0.8s forwards; }
+.hero__eyebrow { animation-delay: 1.7s; }
+.hero__sub { animation-delay: 2.4s; }
+.hero__actions { animation-delay: 2.6s; }
+
+/* Marquee */
+.marquee__track { animation: slide 28s linear infinite; }
+html[dir="rtl"] .marquee__track { animation-direction: reverse; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+
+/* Scroll reveal (يعمل فقط لو JavaScript شغال) */
+.js .reveal { opacity: 0; transform: translateY(48px); transition: opacity 0.9s, transform 0.9s var(--ease); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+/* Custom cursor (ديسكتوب فقط) */
+.cursor { position: fixed; left: 0; top: 0; z-index: 998; width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 2px solid var(--aqua); border-radius: 50%; pointer-events: none; mix-blend-mode: difference; transition: width var(--fast), height var(--fast), margin var(--fast), background var(--fast); }
+.cursor.is-big { width: 72px; height: 72px; margin: -36px 0 0 -36px; background: rgba(20, 224, 200, 0.25); }
+@media (hover: none) { .cursor { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tagline b { transform: none; }
+  .hero__eyebrow, .hero__sub, .hero__actions { opacity: 1; }
+  .js .reveal { opacity: 1; transform: none; }
+  .preloader, .cursor { display: none; }
+}
